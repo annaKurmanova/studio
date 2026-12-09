@@ -1,0 +1,285 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STUDIO — создаём сайты, которые работают</title>
+    <meta name="description"
+        content="Цифровая студия полного цикла: веб-разработка, дизайн интерфейсов, маркетинг и поддержка 24/7.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('studio-theme');
+                var prefersDark = window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo" aria-label="STUDIO — на главную">
+                <span class="logo__mark" aria-hidden="true"></span>
+                <span class="logo__text">STUDIO</span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Основная навигация">
+                <a href="#hero" class="nav__link" aria-current="page">Главная</a>
+                <div class="nav__dropdown">
+                    <button class="nav__link nav__link--dropdown" aria-haspopup="true" aria-expanded="false">
+                        Услуги
+                        <svg class="nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="nav__submenu" role="menu">
+                        <a href="web-dev.html" class="nav__sublink" role="menuitem">Веб-разработка</a>
+                        <a href="design.html" class="nav__sublink" role="menuitem">Дизайн интерфейсов</a>
+                        <a href="marketing.html" class="nav__sublink" role="menuitem">Маркетинг</a>
+                        <a href="support.html" class="nav__sublink" role="menuitem">Поддержка 24/7</a>
+                    </div>
+                </div>
+
+                <div class="nav__dropdown">
+                    <button class="nav__link nav__link--dropdown" aria-haspopup="true" aria-expanded="false">
+                        Цены
+                        <svg class="nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="nav__submenu" role="menu">
+                        <a href="web-dev.html#pricing" class="nav__sublink" role="menuitem">Веб-разработка</a>
+                        <a href="design.html#pricing" class="nav__sublink" role="menuitem">Дизайн интерфейсов</a>
+                        <a href="marketing.html#pricing" class="nav__sublink" role="menuitem">Маркетинг</a>
+                        <a href="support.html#pricing" class="nav__sublink" role="menuitem">Поддержка</a>
+                    </div>
+                </div>
+
+                <a href="#about" class="nav__link">О нас</a>
+                <a href="#contact" class="nav__link">Контакты</a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему"
+                    title="Светлая/тёмная тема">
+                    <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+                    <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+                </button>
+            </nav>
+
+            <a href="#contact" class="btn btn--primary header__cta">Связаться</a>
+
+            <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero__overlay"></div>
+        <div class="container hero__inner">
+            <span class="badge">Digital Studio since 2018</span>
+            <h1 class="hero__title">Создаём сайты,<br>которые работают</h1>
+            <p class="hero__subtitle">Дизайн, разработка и маркетинг — полный цикл для вашего бизнеса.</p>
+            <div class="hero__actions">
+                <a href="#contact" class="btn btn--primary">Обсудить проект</a>
+                <a href="#services" class="btn btn--ghost">Наши услуги</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES / CARDS ===== -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section__head reveal">
+                <h2 class="section__title">Что мы делаем</h2>
+                <p class="section__subtitle">Четыре направления, которые закрывают все задачи бизнеса.</p>
+            </div>
+
+            <div class="cards">
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">&lt;/&gt;</div>
+                    <h3 class="card__title">Веб-разработка</h3>
+                    <p class="card__text">Лендинги, корпоративные сайты и интернет-магазины под ключ.</p>
+                    <a href="web-dev.html" class="card__link">Подробнее →</a>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">✎</div>
+                    <h3 class="card__title">Дизайн интерфейсов</h3>
+                    <p class="card__text">UX/UI-дизайн, прототипы и дизайн-системы в Figma.</p>
+                    <a href="design.html" class="card__link">Подробнее →</a>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">↗</div>
+                    <h3 class="card__title">Маркетинг</h3>
+                    <p class="card__text">SEO, реклама и аналитика — приводим целевой трафик.</p>
+                    <a href="marketing.html" class="card__link">Подробнее →</a>
+                </article>
+
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">⛨</div>
+                    <h3 class="card__title">Поддержка 24/7</h3>
+                    <p class="card__text">Следим за стабильностью сайта и обновляем контент.</p>
+                    <a href="support.html" class="card__link">Подробнее →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT + STATS ===== -->
+    <section class="section section--alt" id="about">
+        <div class="container about">
+            <div class="about__media reveal reveal--left">
+                <img src="./assets/whyus.jpg" alt="Команда студии" loading="lazy" />
+            </div>
+            <div class="about__content reveal reveal--right">
+                <h2 class="section__title">Почему мы</h2>
+                <ul class="features">
+                    <li class="features__item"><span class="features__check" aria-hidden="true">✓</span> Прозрачные
+                        сроки и фиксированная смета</li>
+                    <li class="features__item"><span class="features__check" aria-hidden="true">✓</span> Собственная
+                        команда без субподряда</li>
+                    <li class="features__item"><span class="features__check" aria-hidden="true">✓</span> Поддержка после
+                        запуска проекта</li>
+                </ul>
+                <a href="#contact" class="btn btn--primary">Обсудить задачу</a>
+            </div>
+        </div>
+
+        <div class="container stats">
+            <div class="stats__item reveal"><span class="stats__num">120+</span><span
+                    class="stats__label">проектов</span></div>
+            <div class="stats__item reveal"><span class="stats__num">8</span><span class="stats__label">лет на
+                    рынке</span></div>
+            <div class="stats__item reveal"><span class="stats__num">40</span><span
+                    class="stats__label">специалистов</span></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+        <div class="container contact">
+            <div class="contact__info reveal reveal--left">
+                <h2 class="section__title">Давайте обсудим ваш проект</h2>
+                <p class="section__subtitle">Ответим в течение рабочего дня и предложим решение.</p>
+                <ul class="contact__list">
+                    <li><span class="contact__ico" aria-hidden="true">☎</span> <a href="tel:+70000000000">+7 (000)
+                            000-00-00</a></li>
+                    <li><span class="contact__ico" aria-hidden="true">✉</span> <a
+                            href="mailto:hello@studio.ru">hello@studio.ru</a></li>
+                    <li><span class="contact__ico" aria-hidden="true">⌖</span> Москва, ул. Примерная, 1</li>
+                </ul>
+            </div>
+
+            <form class="form reveal reveal--right" id="pageContactForm" novalidate>
+                <div class="form__row">
+                    <label class="form__label" for="pageName">Имя</label>
+                    <input class="input" id="pageName" name="name" type="text" placeholder="Ваше имя" required
+                        autocomplete="name" />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pageEmail">Email</label>
+                    <input class="input" id="pageEmail" name="email" type="email" placeholder="you@mail.ru" required
+                        autocomplete="email" />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pagePhone">Телефон</label>
+                    <input class="input" id="pagePhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__"
+                        autocomplete="tel" />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pagePlan">Тариф</label>
+                    <input class="input" id="pagePlan" name="plan" type="text" placeholder="Выберите тариф" readonly />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pageMessage">Сообщение</label>
+                    <textarea class="input input--textarea" id="pageMessage" name="message"
+                        placeholder="Расскажите о задаче" required></textarea>
+                </div>
+                <label class="checkbox">
+                    <input type="checkbox" id="pageAgree" name="agree" required />
+                    <span>Согласен с политикой конфиденциальности</span>
+                </label>
+                <button class="btn btn--primary btn--full" type="submit">Отправить</button>
+                <p class="form__status" id="pageFormStatus" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__col">
+                <a href="index.html" class="logo logo--light" aria-label="STUDIO — на главную">
+                    <span class="logo__mark" aria-hidden="true"></span>
+                    <span class="logo__text">STUDIO</span>
+                </a>
+                <p class="footer__desc">Цифровая студия полного цикла. Создаём сайты, которые работают.</p>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__title">Навигация</h4>
+                <a href="#hero" class="footer__link">Главная</a>
+                <a href="#services" class="footer__link">Услуги</a>
+                <a href="#about" class="footer__link">О нас</a>
+                <a href="#contact" class="footer__link">Контакты</a>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__title">Услуги</h4>
+                <a href="web-dev.html" class="footer__link">Веб-разработка</a>
+                <a href="design.html" class="footer__link">Дизайн</a>
+                <a href="marketing.html" class="footer__link">Маркетинг</a>
+                <a href="support.html" class="footer__link">Поддержка</a>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__title">Контакты</h4>
+                <a href="tel:+70000000000" class="footer__link">+7 (000) 000-00-00</a>
+                <a href="mailto:hello@studio.ru" class="footer__link">hello@studio.ru</a>
+                <div class="socials">
+                    <a href="#" class="socials__link" aria-label="Telegram">Tg</a>
+                    <a href="#" class="socials__link" aria-label="VK">Vk</a>
+                    <a href="#" class="socials__link" aria-label="WhatsApp">Wa</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer__bottom">
+            <span>© 2026 Studio. Все права защищены.</span>
+            <div class="footer__legal">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

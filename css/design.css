@@ -1,0 +1,49 @@
+/* ===== МОКАП В HERO: десктоп + телефон ===== */
+.mockup {
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.mockup__desktop {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(26, 29, 35, .16);
+    background: #fff;
+}
+
+.mockup__phone {
+    position: absolute;
+    right: -12px;
+    bottom: 0;
+    width: 140px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 6px solid var(--dark);
+    box-shadow: 0 20px 40px rgba(26, 29, 35, .28);
+    background: #000;
+}
+
+.mockup__phone img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9/19;
+    object-fit: cover;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 1024px) {
+    .mockup__phone {
+        width: 120px;
+        right: -8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mockup__phone {
+        display: none;
+    }
+
+    .mockup {
+        padding-bottom: 0;
+    }
+}

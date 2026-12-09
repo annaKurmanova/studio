@@ -1,0 +1,516 @@
+<!-- design.html -->
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дизайн интерфейсов — STUDIO</title>
+    <meta name="description"
+        content="UX/UI-дизайн интерфейсов: исследование, прототипы, дизайн-система и передача в разработку.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('studio-theme');
+                var prefersDark = window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://studio.ru/index.html" },
+            { "@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://studio.ru/web-dev.html" },
+            { "@type": "ListItem", "position": 3, "name": "Дизайн интерфейсов" }
+          ]
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/service.css" />
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo" aria-label="STUDIO — на главную">
+                <span class="logo__mark" aria-hidden="true"></span>
+                <span class="logo__text">STUDIO</span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Основная навигация">
+                <a href="index.html" class="nav__link">Главная</a>
+                <div class="nav__dropdown">
+                    <button class="nav__link nav__link--dropdown" aria-haspopup="true" aria-expanded="false">
+                        Услуги
+                        <svg class="nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="nav__submenu" role="menu">
+                        <a href="web-dev.html" class="nav__sublink" role="menuitem">Веб-разработка</a>
+                        <a href="design.html" class="nav__sublink" role="menuitem">Дизайн интерфейсов</a>
+                        <a href="marketing.html" class="nav__sublink" role="menuitem">Маркетинг</a>
+                        <a href="support.html" class="nav__sublink" role="menuitem">Поддержка 24/7</a>
+                    </div>
+                </div>
+
+                <div class="nav__dropdown">
+                    <button class="nav__link nav__link--dropdown" aria-haspopup="true" aria-expanded="false">
+                        Цены
+                        <svg class="nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="nav__submenu" role="menu">
+                        <a href="web-dev.html#pricing" class="nav__sublink" role="menuitem">Веб-разработка</a>
+                        <a href="design.html#pricing" class="nav__sublink" role="menuitem" aria-current="page">Дизайн
+                            интерфейсов</a>
+                        <a href="marketing.html#pricing" class="nav__sublink" role="menuitem">Маркетинг</a>
+                        <a href="support.html#pricing" class="nav__sublink" role="menuitem">Поддержка</a>
+                    </div>
+                </div>
+
+                <a href="index.html#about" class="nav__link">О нас</a>
+                <a href="index.html#contact" class="nav__link">Контакты</a>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему"
+                    title="Светлая/тёмная тема">
+                    <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+                    <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+                </button>
+            </nav>
+
+            <a href="index.html#contact" class="btn btn--primary header__cta">Связаться</a>
+
+            <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="breadcrumbs__list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <li class="breadcrumbs__item" itemprop="itemListElement" itemscope
+                        itemtype="https://schema.org/ListItem">
+                        <a itemprop="item" href="index.html"><span itemprop="name">Главная</span></a>
+                        <meta itemprop="position" content="1" />
+                    </li>
+                    <li class="breadcrumbs__item" itemprop="itemListElement" itemscope
+                        itemtype="https://schema.org/ListItem">
+                        <a itemprop="item" href="web-dev.html"><span itemprop="name">Услуги</span></a>
+                        <meta itemprop="position" content="2" />
+                    </li>
+                    <li class="breadcrumbs__item breadcrumbs__current" itemprop="itemListElement" itemscope
+                        itemtype="https://schema.org/ListItem">
+                        <span itemprop="name">Дизайн интерфейсов</span>
+                        <meta itemprop="position" content="3" />
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="page-hero__grid">
+                <div class="page-hero__content reveal reveal--left">
+                    <span class="badge badge--light">Услуга</span>
+                    <h1 class="page-hero__title">Дизайн интерфейсов</h1>
+                    <p class="page-hero__subtitle">
+                        Проектируем удобные и понятные интерфейсы: от исследования и прототипа
+                        до готового UI-макета и дизайн-системы. Работаем в Figma.
+                    </p>
+                    <div class="page-hero__actions">
+                        <a href="#contact-cta" class="btn btn--primary">Обсудить проект</a>
+                        <a href="#portfolio" class="btn btn--outline">Смотреть кейсы</a>
+                    </div>
+                </div>
+
+                <div class="mockup reveal reveal--right">
+                    <div class="mockup__desktop">
+                        <div class="browser__bar">
+                            <span class="browser__dot" aria-hidden="true"></span>
+                            <span class="browser__dot" aria-hidden="true"></span>
+                            <span class="browser__dot" aria-hidden="true"></span>
+                            <span class="browser__url">app.studio.ru</span>
+                        </div>
+                        <img class="browser__screen" src="./assets/dash.png" alt="Дизайн интерфейса — десктоп"
+                            loading="lazy" />
+                    </div>
+                    <div class="mockup__phone">
+                        <img src="./assets/dash.png" alt="Дизайн интерфейса — мобильный" loading="lazy" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ЧТО ВХОДИТ ===== -->
+    <section class="section" id="included">
+        <div class="container">
+            <div class="section__head reveal">
+                <h2 class="section__title">Что входит в услугу</h2>
+                <p class="section__subtitle">Полный цикл UX/UI-дизайна — от идеи до передачи в разработку.</p>
+            </div>
+
+            <div class="cards cards--3">
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">◎</div>
+                    <h3 class="card__title">UX-исследование</h3>
+                    <p class="card__text">Интервью, анализ конкурентов, CJM и пользовательские сценарии.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">▭</div>
+                    <h3 class="card__title">Прототипы</h3>
+                    <p class="card__text">Wireframe и кликабельный прототип для проверки логики.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">✎</div>
+                    <h3 class="card__title">UI-дизайн</h3>
+                    <p class="card__text">Визуальный стиль, экраны, состояния и компоненты.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">▦</div>
+                    <h3 class="card__title">Дизайн-система</h3>
+                    <p class="card__text">Библиотека компонентов, токены, правила и гайдлайн.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">▤</div>
+                    <h3 class="card__title">Адаптив</h3>
+                    <p class="card__text">Макеты под десктоп, планшет и мобильные устройства.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="card__icon" aria-hidden="true">◐</div>
+                    <h3 class="card__title">Анимации</h3>
+                    <p class="card__text">Микровзаимодействия и прототипы переходов для разработки.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ПРОЦЕСС ===== -->
+    <section class="section section--alt" id="process">
+        <div class="container">
+            <div class="section__head reveal">
+                <h2 class="section__title">Как мы работаем</h2>
+                <p class="section__subtitle">Четыре этапа — от исследования до передачи макета.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <span class="step__num">01</span>
+                    <h3 class="step__title">Исследование</h3>
+                    <p class="step__text">Изучаем аудиторию, конкурентов и задачу бизнеса.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step__num">02</span>
+                    <h3 class="step__title">Прототип</h3>
+                    <p class="step__text">Собираем структуру и кликабельный прототип.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step__num">03</span>
+                    <h3 class="step__title">Дизайн</h3>
+                    <p class="step__text">Прорабатываем визуал, состояния и адаптив.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step__num">04</span>
+                    <h3 class="step__title">Передача</h3>
+                    <p class="step__text">Готовим макет, компоненты и спецификации для разработки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ИНСТРУМЕНТЫ ===== -->
+    <section class="section tech">
+        <div class="container">
+            <div class="section__head reveal">
+                <h2 class="section__title">Инструменты</h2>
+                <p class="section__subtitle">Работаем в современных инструментах дизайна.</p>
+            </div>
+            <div class="tech__list">
+                <span class="tech__badge reveal">Figma</span>
+                <span class="tech__badge reveal">FigJam</span>
+                <span class="tech__badge reveal">Maze</span>
+                <span class="tech__badge reveal">Photoshop</span>
+                <span class="tech__badge reveal">Illustrator</span>
+                <span class="tech__badge reveal">Principle</span>
+                <span class="tech__badge reveal">Notion</span>
+                <span class="tech__badge reveal">Zeplin</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КЕЙСЫ ===== -->
+    <section class="section section--alt" id="portfolio">
+        <div class="container">
+            <div class="section__head reveal">
+                <h2 class="section__title">Кейсы</h2>
+                <p class="section__subtitle">Несколько проектов, которыми гордимся.</p>
+            </div>
+
+            <div class="cards cards--3">
+                <article class="case reveal">
+                    <img class="case__img" src="./assets/board.jpg" alt="Дашборд аналитики" loading="lazy" />
+                    <div class="case__body">
+                        <h3 class="case__title">Дашборд аналитики</h3>
+                        <div class="tags"><span class="tag">SaaS</span><span class="tag">UX</span><span
+                                class="tag">UI</span></div>
+                        <p class="case__text">Переработали интерфейс дашборда — время до ключевой метрики сократилось на
+                            40%.</p>
+                    </div>
+                </article>
+                <article class="case reveal">
+                    <img class="case__img" src="./assets/app.png" alt="Мобильное приложение" loading="lazy" />
+                    <div class="case__body">
+                        <h3 class="case__title">Мобильное приложение</h3>
+                        <div class="tags"><span class="tag">Mobile</span><span class="tag">Дизайн-система</span></div>
+                        <p class="case__text">UI-кит и 60+ экранов для приложения доставки еды.</p>
+                    </div>
+                </article>
+                <article class="case reveal">
+                    <img class="case__img" src="./assets/corp.jpg" alt="Редизайн сайта" loading="lazy" />
+                    <div class="case__body">
+                        <h3 class="case__title">Редизайн корпоративного сайта</h3>
+                        <div class="tags"><span class="tag">Web</span><span class="tag">UX</span></div>
+                        <p class="case__text">Обновили структуру и визуал — конверсия в заявку выросла на 28%.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ТАРИФЫ ===== -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section__head reveal">
+                <h2 class="section__title">Тарифы</h2>
+                <p class="section__subtitle">Прозрачные цены. Финальная смета — после брифа.</p>
+            </div>
+
+            <div class="pricing">
+                <div class="plan reveal">
+                    <h3 class="plan__name">Экспресс</h3>
+                    <p class="plan__price">от 50 000 ₽</p>
+                    <ul class="plan__list">
+                        <li>Лендинг до 5 экранов</li>
+                        <li>Прототип + UI</li>
+                        <li>Адаптив под мобильные</li>
+                        <li>Передача в Figma</li>
+                    </ul>
+                    <a href="#contact" class="btn btn--outline btn--full" data-plan="Экспресс — 50 000 ₽">Выбрать</a>
+
+                </div>
+
+                <div class="plan plan--featured reveal">
+                    <span class="plan__badge">Популярный</span>
+                    <h3 class="plan__name">Стандарт</h3>
+                    <p class="plan__price">от 120 000 ₽</p>
+                    <ul class="plan__list">
+                        <li>До 15 экранов</li>
+                        <li>UX-исследование</li>
+                        <li>Кликабельный прототип</li>
+                        <li>Дизайн-система</li>
+                        <li>Адаптив: desktop / tablet / mobile</li>
+                    </ul>
+                    <a href="#contact" class="btn btn--primary btn--full" data-plan="Стандарт — 120 000 ₽">Выбрать</a>
+
+                </div>
+
+                <div class="plan reveal">
+                    <h3 class="plan__name">Продукт</h3>
+                    <p class="plan__price">от 250 000 ₽</p>
+                    <ul class="plan__list">
+                        <li>Веб-приложение / сервис</li>
+                        <li>Глубокое UX-исследование</li>
+                        <li>Дизайн-система и токены</li>
+                        <li>Анимации и микроинтеракции</li>
+                        <li>Поддержка разработки</li>
+                    </ul>
+                    <a href="#contact" class="btn btn--outline btn--full" data-plan="Продукт — 250 000 ₽">Выбрать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section--alt" id="faq">
+        <div class="container container--narrow">
+            <div class="section__head reveal">
+                <h2 class="section__title">Частые вопросы</h2>
+                <p class="section__subtitle">Если не нашли ответ — напишите нам.</p>
+            </div>
+
+            <div class="faq">
+                <div class="faq__item reveal">
+                    <button class="faq__q" aria-expanded="false" aria-controls="faq-design-1">
+                        Сколько времени занимает дизайн?
+                        <span class="faq__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq__a" id="faq-design-1">
+                        <p>Лендинг — 1–2 недели, корпоративный сайт — 3–4 недели, продукт — от 2 месяцев. Точные сроки —
+                            после брифа.</p>
+                    </div>
+                </div>
+                <div class="faq__item reveal">
+                    <button class="faq__q" aria-expanded="false" aria-controls="faq-design-2">
+                        В каком инструменте вы работаете?
+                        <span class="faq__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq__a" id="faq-design-2">
+                        <p>Основной инструмент — Figma: макеты, прототипы, дизайн-система и передача в разработку.</p>
+                    </div>
+                </div>
+                <div class="faq__item reveal">
+                    <button class="faq__q" aria-expanded="false" aria-controls="faq-design-3">
+                        Делаете ли вы адаптив под мобильные?
+                        <span class="faq__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq__a" id="faq-design-3">
+                        <p>Да, в базовый пакет входит адаптив под мобильные. В «Стандарте» и «Продукте» — desktop,
+                            tablet и mobile.</p>
+                    </div>
+                </div>
+                <div class="faq__item reveal">
+                    <button class="faq__q" aria-expanded="false" aria-controls="faq-design-4">
+                        Можно ли заказать только UI без исследования?
+                        <span class="faq__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq__a" id="faq-design-4">
+                        <p>Да, тариф «Экспресс» — это прототип и UI без глубокого исследования. Если нужен UX —
+                            выбирайте «Стандарт».</p>
+                    </div>
+                </div>
+                <div class="faq__item reveal">
+                    <button class="faq__q" aria-expanded="false" aria-controls="faq-design-5">
+                        Что входит в передачу макета в разработку?
+                        <span class="faq__icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq__a" id="faq-design-5">
+                        <p>Готовые экраны, компоненты, состояния, адаптив, спецификации и, при необходимости, созвон с
+                            разработчиками.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+        <div class="container contact">
+            <div class="contact__info reveal reveal--left">
+                <h2 class="section__title">Давайте обсудим ваш проект</h2>
+                <p class="section__subtitle">Ответим в течение рабочего дня и предложим решение.</p>
+                <ul class="contact__list">
+                    <li><span class="contact__ico" aria-hidden="true">☎</span> <a href="tel:+70000000000">+7 (000)
+                            000-00-00</a></li>
+                    <li><span class="contact__ico" aria-hidden="true">✉</span> <a
+                            href="mailto:hello@studio.ru">hello@studio.ru</a></li>
+                    <li><span class="contact__ico" aria-hidden="true">⌖</span> Москва, ул. Примерная, 1</li>
+                </ul>
+            </div>
+
+            <form class="form reveal reveal--right" id="pageContactForm" novalidate>
+                <div class="form__row">
+                    <label class="form__label" for="pageName">Имя</label>
+                    <input class="input" id="pageName" name="name" type="text" placeholder="Ваше имя" required
+                        autocomplete="name" />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pageEmail">Email</label>
+                    <input class="input" id="pageEmail" name="email" type="email" placeholder="you@mail.ru" required
+                        autocomplete="email" />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pagePhone">Телефон</label>
+                    <input class="input" id="pagePhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__"
+                        autocomplete="tel" />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pagePlan">Тариф</label>
+                    <input class="input" id="pagePlan" name="plan" type="text" placeholder="Выберите тариф" readonly />
+                </div>
+                <div class="form__row">
+                    <label class="form__label" for="pageMessage">Сообщение</label>
+                    <textarea class="input input--textarea" id="pageMessage" name="message"
+                        placeholder="Расскажите о задаче" required></textarea>
+                </div>
+                <label class="checkbox">
+                    <input type="checkbox" id="pageAgree" name="agree" required />
+                    <span>Согласен с политикой конфиденциальности</span>
+                </label>
+                <button class="btn btn--primary btn--full" type="submit">Отправить</button>
+                <p class="form__status" id="pageFormStatus" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__col">
+                <a href="index.html" class="logo logo--light" aria-label="STUDIO — на главную">
+                    <span class="logo__mark" aria-hidden="true"></span>
+                    <span class="logo__text">STUDIO</span>
+                </a>
+                <p class="footer__desc">Цифровая студия полного цикла. Создаём сайты, которые работают.</p>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__title">Навигация</h4>
+                <a href="index.html" class="footer__link">Главная</a>
+                <a href="index.html#services" class="footer__link">Услуги</a>
+                <a href="index.html#about" class="footer__link">О нас</a>
+                <a href="index.html#contact" class="footer__link">Контакты</a>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__title">Услуги</h4>
+                <a href="web-dev.html" class="footer__link">Веб-разработка</a>
+                <a href="design.html" class="footer__link">Дизайн</a>
+                <a href="marketing.html" class="footer__link">Маркетинг</a>
+                <a href="support.html" class="footer__link">Поддержка</a>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__title">Контакты</h4>
+                <a href="tel:+70000000000" class="footer__link">+7 (000) 000-00-00</a>
+                <a href="mailto:hello@studio.ru" class="footer__link">hello@studio.ru</a>
+                <div class="socials">
+                    <a href="#" class="socials__link" aria-label="Telegram">Tg</a>
+                    <a href="#" class="socials__link" aria-label="VK">Vk</a>
+                    <a href="#" class="socials__link" aria-label="WhatsApp">Wa</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer__bottom">
+            <span>© 2026 Studio. Все права защищены.</span>
+            <div class="footer__legal">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Условия</a>
+            </div>
+        </div>
+    </footer>
+    <button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+    <script src="js/script.js"></script>
+    <script src="js/web-dev.js"></script>
+</body>
+
+</html>
